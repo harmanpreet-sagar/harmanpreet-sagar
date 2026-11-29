@@ -6,7 +6,8 @@ I build protocols, data pipelines, forecasting models, and the tests that prove 
 
 **Working on right now**
 
-- [**jPipe**](https://www.jpipe.org/) at **McSCert**, an LLM pipeline that pulls safety claims and their quoted evidence out of AI model cards and turns them into justification diagrams
+- [**jPipe**](https://www.jpipe.org/) at **McSCert**, checking whether the quotes an LLM pulls from AI model cards as evidence for safety claims really say what the card says
+- **CAS Course Optimization** (capstone), local LLMs that pull every deadline and weight out of course-outline PDFs ([repo](https://github.com/shivyam/cas-course-optimization))
 - [**F1 Battle Detector**](https://github.com/harmanpreet-sagar/F1-Battle-Detector-Summarizer), a Formula 1 race replay that ranks on-track battles, in FastAPI and Next.js ([live demo](https://f1-battle-detector-summarizer.vercel.app/))
 - Organizing events for **DeltaHacks**, including high school outreach and a resume roast
 
@@ -15,6 +16,7 @@ I build protocols, data pipelines, forecasting models, and the tests that prove 
 - Won **Best In The Clouds Hack** among **80** teams at HackRPI 2026 with [RunwayZero](https://github.com/harmanpreet-sagar/RunwayZero), where a LightGBM model cut a Kalman filter's 30-second aircraft forecast error **37%**
 - Cut broken builds reaching the Perforce depot **90%** at Synopsys with a two-tier regression system, then took its pre-commit gate from **40 minutes to 18**
 - Traced all **7** failed checks among **187** LLM-extracted quotes in jPipe to **5** model errors and **1** PDF parser reading-order fault counted twice, putting the true hallucination rate at **2.7%**
+- Built a quote-matching chain for jPipe that decides all **467** test quotes from the GPT-5 system card correctly, where the old fuzzy checker got **448**, and catches a misquoted statistic every fuzzy threshold let through
 - Proved the F1 replay matches live polling: **8 laps** of the 2025 Hungarian GP run through a fake OpenF1 server and the replay engine give identical battles at every **1.5-second** tick
 - Built the CSP service layer for PRESET: **5 service handlers**, CSP over **2 transports**, carried across **2 board revisions**
 - **1st place**, RBC Challenge at DeltaHacks IX
@@ -51,8 +53,12 @@ A controller-training game on real recorded Boston Logan surface traffic, built 
 `Python` `LightGBM` `scikit-learn` `pandas` `Next.js` `TypeScript` `Gemini API` `Vercel`
 
 **[jPipe](https://www.jpipe.org/) model-card pipeline** - checking LLM-extracted safety claims against their source (research, McSCert)
-Built a text normalizer (**7** ordered rules, including NFKC and Markdown stripping) and a **5-tier** quote matcher with a PyMuPDF fallback, so a quote the PDF parser scrambled is no longer counted as an LLM hallucination. Covered by **69** pytest cases, including a regression test on the real GPT-5 system card.
-`Python` `PyMuPDF` `pytest` `LLMs`
+Started with a text normalizer (**7** ordered rules, including NFKC and Markdown stripping) and a PyMuPDF fallback, so a quote the PDF parser scrambled is no longer counted as an LLM hallucination. Then measured fuzzy matching, sentence embeddings and two NLI models on **143** hand-labelled quotes: at a fuzzy threshold of 90, **22 of 24** meaning-changing edits still passed. So I built a chain where fuzzy only finds the card span: a word diff settles formatting, **6** rule-based guards catch changed numbers, negations, modals and dropped content, and an NLI model judges the rest, with every decision traced to the step and reason that made it. Re-running a research paper's evaluation with it cut quote occurrences wrongly marked as missing from **76 to 1**. **116** pytest tests, including regression tests on the real card.
+`Python` `NLI` `Hugging Face Transformers` `PyMuPDF` `RapidFuzz` `pytest` `LLMs`
+
+**[CAS Course Optimization](https://github.com/shivyam/cas-course-optimization)** - local-LLM course outline extraction (SFWRENG 4G06 capstone, 4-person team)
+Course outlines can't leave department servers, so the system reads them with small local models. I wrote answer keys for **44** items across **5** real outlines and an evaluation harness, and raised correctly extracted items from **30 to 42** by having the model write notes before its JSON. I then benchmarked Gemma 4, Qwen3 and Llama 3.2 on the department's shared **NVIDIA H100** server with an unattended runner. I red-teamed them with planted prompt-injection lines (none passed more than **4 of 6**) and recommended Gemma 4. I also built the backend extraction module: **5** schema-checked Ollama calls, with every value traced to its source page, covered by **25** pytest tests.
+`Python` `FastAPI` `Ollama` `Gemma 4` `JSON Schema` `PyMuPDF` `pytest`
 
 **[SCEMAS](https://github.com/harmanpreet-sagar/sfwreng-3a04-group6-t01-scemas)** - environmental monitoring and alerting · [**Live demo**](https://sfwreng-3a04-group6-t01-scemas.vercel.app/)
 Full-stack IoT platform with MQTT ingestion, configurable alert thresholds, and server-sent-event streaming to a React dashboard. Team lead on a 5-person build, owning Threshold Management, the API Facade, and DevOps: a 3-service Docker Compose stack with a TLS MQTT broker, deployed to Render and Vercel, with a 4-job GitHub Actions pipeline.
@@ -97,12 +103,14 @@ Parses ASCII maze files and computes valid paths using BFS and right-hand traver
 ![NumPy](https://img.shields.io/badge/NumPy-013243.svg?style=for-the-badge&logo=NumPy&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white)
 ![LightGBM](https://img.shields.io/badge/LightGBM-02569B.svg?style=for-the-badge)
 
 **Infrastructure and Tools**
 
 ![Docker](https://img.shields.io/badge/Docker-2496ED.svg?style=for-the-badge&logo=Docker&logoColor=white)
 ![Google Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2.svg?style=for-the-badge&logo=googlegemini&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-000000.svg?style=for-the-badge&logo=ollama&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF.svg?style=for-the-badge&logo=githubactions&logoColor=white)
 ![Jenkins](https://img.shields.io/badge/Jenkins-D24939.svg?style=for-the-badge&logo=Jenkins&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032.svg?style=for-the-badge&logo=Git&logoColor=white)
