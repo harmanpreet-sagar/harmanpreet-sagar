@@ -136,6 +136,7 @@ Parses ASCII maze files and computes valid paths using BFS and right-hand traver
 
 ## Stats
 
+[![My 2026 GitHub Wrapped](https://git-wrapped.com/api/github/wrapped-card?username=harmanpreet-sagar&theme=0)](https://git-wrapped.com/profiles/harmanpreet-sagar)
 ![Harman's GitHub stats](https://github-profile-summary-cards.vercel.app/api/cards/stats?username=harmanpreet-sagar&theme=2077)
 ![Harman's Commit stats](https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=harmanpreet-sagar&theme=2077)
 ![Harman's Repo stats](https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=harmanpreet-sagar&theme=2077)
